@@ -1,49 +1,48 @@
 # GGUF Model Launcher
 
-A lightweight desktop application for running local GGUF-format language models powered by llama.cpp.
+A desktop application for running local GGUF-format language models with llama.cpp.
 
 ## Overview
 
-Serve locally-hosted LLMs as an OpenAI-compatible API server with a simple GUI. Launch your models, monitor logs, and manage server settings — all in one window.
+Serve locally-hosted LLMs as an OpenAI-compatible API server with a simple GUI. Launch models, monitor logs, and manage server settings — all from one window.
 
 ## Features
 
-- **Model Selection** – Browse and load `.gguf` quantized models
-- **OpenAI API Compatibility** – Use any OpenAI-compatible client (e.g., Ollama, LM Studio, FastChat)
+- **Model Selection** – Load and switch between `.gguf` quantized models
+- **OpenAI API Compatibility** – Use with any OpenAI-compatible client (LM Studio, FastChat, Ollama, etc.)
 - **GPU Acceleration** – Offload layers to GPU using llama.cpp's NGL backend
 - **Configurable Settings** – Adjust port, context length, and GPU layer count
 - **Real-time Logging** – View server output and errors directly in the GUI
-- **Graceful Control** – Start, stop, and manage server lifecycle from the UI
+- **Graceful Control** – Start, stop, and manage the server lifecycle
 
 ## Requirements
 
 - Python 3.8+ with PySide6
-- A `.gguf` model file (e.g., from [Ollama](https://ollama.ai/library))
+- A `.gguf` model file (e.g., from [Ollama](https://ollama.ai/library) or directly downloaded)
 - `llama-server` binary (built from llama.cpp with CUDA, or system-installed)
 
 ## Usage
 
-1. **Place this application** in the `Code/Models/` root directory.
-2. **Start the launcher** — the GUI will appear with your `.gguf` files listed.
+1. **Place the application** in your models directory.
+2. **Launch the GUI** — the model browser will open automatically.
 3. **Select a model** from the dropdown and click **Browse** (optional) to load a custom file.
-4. **Configure server settings** as needed in the *Server settings* panel:
+4. **Configure server settings** in the *Server settings* panel:
    - **Port** – API endpoint port (default: 8080)
    - **Context length** – Maximum sequence length (default: 32768, step 1024)
    - **GPU layers** – Number of layers to offload to GPU (default: 99 = all)
    - **Flash attention** – Enable optimized attention (default: on)
 5. Click **▶ Start server** to launch the llama-server process.
-6. **Stop** the server with **■ Stop** when done.
+6. **Stop** the server with **■ Stop** when finished.
 
 The API is available at `http://127.0.0.1:{port}/v1` — compatible with standard chat completions endpoints.
 
 ## Project Structure
 
 ```
-Code/Models/
+{your-models-directory}/
 ├── launcher.py          # Main application
 ├── llama.cpp/           # llama.cpp source/build directory
-├── DeepSeekV4-Pro_4B-UNCENSORED/
-├── Qwen3.5-4B/
+├── {your-model-folder}/
 └── .gitignore
 ```
 
