@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local model binaries and vendored llama.cpp (large, fetched by install.sh)
+*.gguf
+llama.cpp/

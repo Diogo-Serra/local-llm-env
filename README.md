@@ -3,6 +3,31 @@
 A desktop application for serving local GGUF-format language models with
 [llama.cpp](https://github.com/ggml-org/llama.cpp).
 
+## Quick install (one-liner)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Diogo-Serra/local-llm-env/main/install.sh | bash
+```
+
+This clones the repository, downloads a prebuilt `llama-server` (CUDA if an
+NVIDIA GPU is detected, CPU otherwise), installs PySide6 into a local
+`.venv`, and pulls the default model — the regular
+[Qwen 3.5 4B](https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF), not the
+uncensored one. Then start it with:
+
+```bash
+cd local-llm-env && ./run.sh
+```
+
+Already have the code checked out? Install in place:
+
+```bash
+./install.sh && ./run.sh
+```
+
+`install.sh` is safe to re-run: it skips anything that is already present and
+resumes interrupted downloads.
+
 ## Overview
 
 GGUF Model Launcher provides a graphical interface for running `llama-server`
@@ -26,6 +51,9 @@ chat interface, and reports which local ports are currently in use.
 - A `.gguf` model file (see [Hugging Face GGUF models](https://huggingface.co/models?library=gguf))
 - A `llama-server` binary, built from llama.cpp or installed system-wide
 
+`install.sh` handles all three for you (`curl`, `tar`, `git`, and `python3`
+are the only things you need on the machine beforehand).
+
 ### Model size and hardware
 
 | Model family | Q4_K_M size | Min VRAM (all layers offloaded) | Min RAM |
@@ -39,21 +67,22 @@ Lower quantizations (Q2_K, Q3_K_M) reduce file size at the cost of quality.
 
 ## Usage
 
-1. Place `launcher.py` in your models directory.
-2. Run the application:
+1. Run `./install.sh` once to fetch the tools and the default model, then
+   launch the app:
 
    ```bash
-   python launcher.py
+   ./run.sh
    ```
 
-3. Select a model from the dropdown, or click **Browse…** to load a `.gguf` file.
-4. Configure the server in the *Server settings* panel:
+   (`run.sh` uses the local `.venv` when present, otherwise your system Python.)
+2. Select a model from the dropdown, or click **Browse…** to load a `.gguf` file.
+3. Configure the server in the *Server settings* panel:
    - **Port** — API endpoint port (default: `8080`)
    - **Context length** — maximum sequence length (default: `32768`)
    - **GPU layers** — number of layers to offload to the GPU (default: `99`, all layers)
    - **Flash attention** — enable optimized attention (default: on)
-5. Click **▶ Start server** to launch `llama-server`.
-6. Click **■ Stop** to shut the server down.
+4. Click **▶ Start server** to launch `llama-server`.
+5. Click **■ Stop** to shut the server down.
 
 ### Endpoints
 
@@ -69,6 +98,9 @@ your default browser.
 
 ```
 {your-models-directory}/
+├── install.sh           # One-shot setup: tools + default model + PySide6
+├── requirements.txt     # Python dependencies (PySide6)
+├── run.sh               # Launch helper (picks the right Python)
 ├── launcher.py          # Main application
 ├── llama.cpp/           # llama.cpp source/build directory
 ├── {your-model-folder}/
