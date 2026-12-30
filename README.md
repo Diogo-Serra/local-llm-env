@@ -21,6 +21,17 @@ Serve locally-hosted LLMs as an OpenAI-compatible API server with a simple GUI. 
 - A `.gguf` model file — browse and download from [Hugging Face GGUF models](https://huggingface.co/models?library=gguf)
 - `llama-server` binary (built from llama.cpp with CUDA, or system-installed)
 
+### Model Size & Hardware
+
+| Model family | Q4_K_M size | Min VRAM (NGL all) | Min RAM |
+|--------------|-------------|-------------------|---------|
+| < 4B params | 0.5 – 1 GB | 1 – 2 GB | 4 GB |
+| 4 – 9B params | 2 – 4 GB | 2 – 4 GB | 8 GB |
+| 10 – 34B params | 15 – 25 GB | 8 – 16 GB | 16 GB |
+| > 35B params | 30+ GB | 16 – 24+ GB | 32+ GB |
+
+For smaller file sizes, use lower quantization (Q2_K, Q3_K_M) — see [ggufmodels.com](https://ggufmodels.com/).
+
 ## Usage
 
 1. **Place the application** in your models directory.
