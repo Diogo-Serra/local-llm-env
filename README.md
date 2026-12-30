@@ -3,7 +3,7 @@
 A desktop application for serving local GGUF-format language models with
 [llama.cpp](https://github.com/ggml-org/llama.cpp).
 
-## Quick install (one-liner)
+## Quick install
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Diogo-Serra/local-llm-env/main/install.sh | bash
@@ -11,9 +11,9 @@ curl -fsSL https://raw.githubusercontent.com/Diogo-Serra/local-llm-env/main/inst
 
 This clones the repository, downloads a prebuilt `llama-server` (CUDA if an
 NVIDIA GPU is detected, CPU otherwise), installs PySide6 into a local
-`.venv`, and pulls the default model — the regular
-[Qwen 3.5 4B](https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF), not the
-uncensored one. Then start it with:
+`.venv`, and pulls the default model — [Qwen 3.5 4B](https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF)
+
+Then start it with:
 
 ```bash
 cd local-llm-env && ./run.sh
