@@ -4,7 +4,7 @@ A desktop application for running local GGUF-format language models with llama.c
 
 ## Overview
 
-Serve locally-hosted LLMs as an OpenAI-compatible API server with a simple GUI. Launch models, monitor logs, and manage server settings — all from one window.
+Serve locally-hosted LLMs as an OpenAI-compatible API server with a simple GUI. Launch models, monitor logs, and manage server settings.
 
 ## Features
 
@@ -18,7 +18,7 @@ Serve locally-hosted LLMs as an OpenAI-compatible API server with a simple GUI. 
 ## Requirements
 
 - Python 3.8+ with PySide6
-- A `.gguf` model file (e.g., from [Ollama](https://ollama.ai/library) or directly downloaded)
+- A `.gguf` model file — browse and download from [Hugging Face GGUF models](https://huggingface.co/models?library=gguf)
 - `llama-server` binary (built from llama.cpp with CUDA, or system-installed)
 
 ## Usage
