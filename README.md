@@ -97,14 +97,16 @@ your default browser.
 ## Project structure
 
 ```
-{your-models-directory}/
-├── install.sh           # One-shot setup: tools + default model + PySide6
-├── requirements.txt     # Python dependencies (PySide6)
-├── run.sh               # Launch helper (picks the right Python)
-├── launcher.py          # Main application
-├── llama.cpp/           # llama.cpp source/build directory
-├── {your-model-folder}/
-└── .gitignore
+local-llm-env/
+├── install.sh          # one-shot setup: downloads llama-server + model, installs PySide6
+├── requirements.txt    # Python dependency (PySide6)
+├── run.sh              # launches the app, using .venv when present
+├── launcher.py         # the GUI app
+├── README.md
+├── .gitignore          # excludes *.gguf models and llama.cpp/ from git
+├── llama.cpp/          # (not tracked) holds the downloaded llama-server binary + libs
+└── Qwen3.5-4B/         # (not tracked) the default model
+    └── Qwen3.5-4B-Q8_0.gguf
 ```
 
 ## Technical details
