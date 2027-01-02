@@ -36,14 +36,14 @@ chat interface, and reports which local ports are currently in use.
 
 ## Features
 
-- **Model selection** — load and switch between `.gguf` quantized models
-- **OpenAI-compatible API** — works with any OpenAI-compatible client
-- **Built-in chat UI** — one-click link to the Llama Chat web interface
-- **Port status** — shows which local inference ports are currently in use
-- **GPU acceleration** — offload layers to the GPU via llama.cpp's NGL backend
-- **Configurable settings** — port, context length, GPU layer count, and flash attention
-- **Real-time logging** — view server output and errors directly in the GUI
-- **Process control** — start, stop, and manage the server lifecycle
+- **Model selection** - load and switch between `.gguf` quantized models
+- **OpenAI-compatible API** - works with any OpenAI-compatible client
+- **Built-in chat UI** - one-click link to the Llama Chat web interface
+- **Port status** - shows which local inference ports are currently in use
+- **GPU acceleration** - offload layers to the GPU via llama.cpp's NGL backend
+- **Configurable settings** - port, context length, GPU layer count, and flash attention
+- **Real-time logging** - view server output and errors directly in the GUI
+- **Process control** - start, stop, and manage the server lifecycle
 
 ## Requirements
 
